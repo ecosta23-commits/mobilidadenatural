@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Método Quiete o Joelho</title>
+<style>
+  :root { --verde:#0a7d33; --verde-esc:#08632a; --texto:#1c1c1c; --fundo:#ffffff; --borda:#d9d9d9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Arial, Helvetica, sans-serif; background:var(--fundo); color:var(--texto); font-size:19px; line-height:1.5; padding:16px; max-width:480px; margin:0 auto; }
+  #progresso { height:14px; background:#e8e8e8; border-radius:8px; margin-bottom:24px; }
+  #progresso-barra { height:100%; width:0; background:var(--verde); border-radius:8px; transition:width .3s; }
+  .tela { display:none; }
+  .tela.ativa { display:block; }
+  h1 { font-size:26px; margin-bottom:8px; }
+  h2 { font-size:23px; margin-bottom:20px; }
+  .passo { font-size:16px; color:#555; margin-bottom:8px; }
+  button.opcao { display:block; width:100%; min-height:60px; margin-bottom:14px; padding:14px; font-size:19px; text-align:left; background:#fff; color:var(--texto); border:2px solid var(--borda); border-radius:12px; cursor:pointer; }
+  button.opcao:active, button.opcao.selecionada { border-color:var(--verde); background:#eef7f0; font-weight:bold; }
+  button.principal { display:block; width:100%; min-height:64px; padding:16px; font-size:21px; font-weight:bold; background:var(--verde); color:#fff; border:none; border-radius:12px; cursor:pointer; }
+  button.principal:active { background:var(--verde-esc); }
+  textarea { width:100%; min-height:90px; font-size:19px; padding:12px; border:2px solid var(--borda); border-radius:12px; }
+  .nota { background:#eef7f0; border-left:5px solid var(--verde); padding:12px; border-radius:8px; margin:16px 0; }
+  input[type=email] { width:100%; min-height:56px; font-size:19px; padding:12px; border:2px solid var(--borda); border-radius:12px; margin:12px 0 20px; }
+  .aviso { font-size:15px; color:#555; margin-top:24px; }
+</style>
+<meta name="facebook-domain-verification" content="90hxtq2va5qeh0qtpcqg4uij0h3y9b" />
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1878597129945718');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1878597129945718&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div id="progresso"><div id="progresso-barra"></div></div>
+
+<section class="tela" data-passo="1">
+  <p class="passo">Pergunta 1 de 6</p>
+  <h2>Primeiro, a mais importante: onde a dor te alcança?</h2>
+  <button class="opcao" onclick="responder(1)">Deitada, de noite (a &ldquo;agulha&rdquo;)</button>
+  <button class="opcao" onclick="responder(1)">Na escada / subindo o lanço</button>
+  <button class="opcao" onclick="responder(1)">Dobrar/agachar no dia a dia</button>
+  <button class="opcao" onclick="responder(1)">Andando, na caminhada</button>
+</section>
+
+<section class="tela" data-passo="2">
+  <p class="passo">Pergunta 2 de 6</p>
+  <h2>Há quanto tempo esse joelho te acorda?</h2>
+  <button class="opcao" onclick="responder(2)">Menos de 6 meses</button>
+  <button class="opcao" onclick="responder(2)">6 meses a 2 anos</button>
+  <button class="opcao" onclick="responder(2)">Mais de 2 anos</button>
+  <button class="opcao" onclick="responder(2)">Não lembro mais da vida sem dor</button>
+</section>
+
+<section class="tela" data-passo="3">
+  <p class="passo">Pergunta 3 de 6 &middot; pode marcar várias</p>
+  <h2>O que você já tentou pra resolver?</h2>
+  <button class="opcao multi" onclick="toggleMulti(this)">Remédio / anti-inflamatório</button>
+  <button class="opcao multi" onclick="toggleMulti(this)">Pomada e gelo</button>
+  <button class="opcao multi" onclick="toggleMulti(this)">Fisioterapia</button>
+  <button class="opcao multi" onclick="toggleMulti(this)">Infiltração / Ozônio / Acupuntura</button>
+  <button class="opcao multi" onclick="toggleMulti(this)">Colágeno / cápsula</button>
+  <button class="opcao multi" onclick="toggleMulti(this)">Chá / receita caseira</button>
+  <button class="principal" onclick="responder(3)">Continuar</button>
+</section>
+
+<section class="tela" data-passo="4">
+  <p class="passo">Pergunta 4 de 6</p>
+  <h2>O que a dor já te tomou?</h2>
+  <button class="opcao" onclick="responder(4)">A caminhada</button>
+  <button class="opcao" onclick="responder(4)">Ajoelhar na igreja / no quintal</button>
+  <button class="opcao" onclick="responder(4)">Brincar no chão com neto</button>
+  <button class="opcao" onclick="responder(4)">Dormir a noite inteira</button>
+  <button class="opcao" onclick="responder(4)">A vontade de sair de casa</button>
+</section>
+
+<section class="tela" data-passo="5">
+  <p class="passo">Pergunta 5 de 6</p>
+  <h2>Se o joelho quietasse, o primeiro que você faz?</h2>
+  <textarea id="meta" placeholder="Escreva com suas palavras..."></textarea>
+  <div id="nota-meta" class="nota" style="display:none">Guarde essa resposta. Ela &eacute; sua meta dos 21 dias.</div>
+  <button class="principal" id="btn-meta" style="margin-top:16px" onclick="responder(5)">Continuar</button>
+</section>
+
+<section class="tela" data-passo="6">
+  <p class="passo">Pergunta 6 de 6</p>
+  <h2>&Uacute;ltima: comprometida a seguir um passo simples por dia?</h2>
+  <button class="opcao" onclick="responder(6)">Sim, quero o passo a passo</button>
+  <button class="opcao" onclick="responder(6)">Quero entender antes</button>
+  <button class="opcao" onclick="responder(6)">S&oacute; quero parar de doer</button>
+</section>
+
+<section class="tela" data-passo="7">
+  <h1>As respostas mostram que o seu caso tem caminho.</h1>
+  <p style="margin:16px 0">O <span class="expert-nome"></span> explica em 6 minutos por que a dor volta &mdash; e o que fazer.</p>
+  <a href="vsl.html"><button class="principal">ASSISTIR AGORA</button></a>
+  <p class="aviso">Este programa &eacute; de educa&ccedil;&atilde;o em movimento e bem-estar e n&atilde;o substitui orienta&ccedil;&atilde;o, diagn&oacute;stico ou tratamento m&eacute;dico.</p>
+</section>
+
+<script>
+// Nome do expert em UM lugar só — formato narrador: nome do método (sem rosto).
+const EXPERT = "Método Quiete o Joelho";
+document.querySelectorAll('.expert-nome').forEach(el => el.textContent = EXPERT);
+
+let atual = 1;
+const total = 6; // telas de pergunta; a 7ª é a tela final
+function mostrar(n) {
+  document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+  const tela = document.querySelector('.tela[data-passo="'+n+'"]');
+  tela.classList.add('ativa');
+  const barra = Math.min(atual, total) / total * 100;
+  document.getElementById('progresso-barra').style.width = barra + '%';
+  window.scrollTo(0, 0);
+}
+function responder(n) {
+  if (n === 5 && document.getElementById('nota-meta').style.display === 'none') {
+    // primeiro clique: mostra a meta, segundo segue
+    document.getElementById('nota-meta').style.display = 'block';
+    document.getElementById('btn-meta').textContent = 'Continuar';
+    return;
+  }
+  atual = n + 1;
+  mostrar(atual);
+}
+function toggleMulti(el) { el.classList.toggle('selecionada'); }
+mostrar(1);
+</script>
+</body>
+</html>
