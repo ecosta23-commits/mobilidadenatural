@@ -83,6 +83,7 @@ fbq('init','1878597129945718');fbq('track','PageView');
 const CTA_SEG = 300; // botão no início da oferta (Bloco 8)
 // ?cta=5 na URL adianta o botão para 5 s (teste sem esperar o vídeo)
 const p = new URLSearchParams(location.search);
+document.getElementById('btn-comprar').href += location.search; // UTMs do anúncio chegam à Ticto
 const cta = parseFloat(p.get('cta')) > 0 ? parseFloat(p.get('cta')) : CTA_SEG;
 
 const v = document.getElementById('vsl');
